@@ -1,0 +1,92 @@
+=== 2026-12-08T01:23:02+00:00 measured seed=14 arm=B pos=1 attempt=1 ===
+env ANVIL_KERNEL=gram222s ANVIL_ABLATE= ANVIL_BANKS=mlp_bank TRAIN_SEED=14
+W1208 01:23:04.028000 60460 torch/distributed/run.py:852] 
+W1208 01:23:04.028000 60460 torch/distributed/run.py:852] *****************************************
+W1208 01:23:04.028000 60460 torch/distributed/run.py:852] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1208 01:23:04.028000 60460 torch/distributed/run.py:852] *****************************************
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to [Gloo] Rank 72 is connected to 7 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+[Gloo] Rank [Gloo] Rank 43 is connected to  is connected to 77 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+[Gloo] Rank [Gloo] Rank 76 is connected to  is connected to 77 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+/home/dev_patel/optimizer_182/182-project/182/results/mlp-cublas-20261208T004523/trainer/measured_s14_B/a80dcc0f-b1cb-4d3b-949d-45f9073d03f7.txt
+TRAIN_LOG_PATH=/home/dev_patel/optimizer_182/182-project/182/results/mlp-cublas-20261208T004523/trainer/measured_s14_B/a80dcc0f-b1cb-4d3b-949d-45f9073d03f7.txt
+fp8 experiment: FP8_OFF=none HADAMARD_FP8=0 FP8_DUMP_DIR=off HADAMARD_SAT_STATS=0
+METRIC run_config timing=timing_run RUN_METRICS=1 VAL_CURVE=0 seed=14 world_size=8 total_steps=1194
+[anvil-kernel] ANVIL_KERNEL=gram222s banks=['mlp_bank'] (same update rule, Gram-space evaluation)
+Compiling model, warming up kernels and capturing CUDA graphs (~7 minutes on first execution)
+Sampling steps [0, 1, 318, 319, 320, 321, 679, 680, 681, 682, 963, 964, 965, 966, 1105, 1106, 1107, 1108, 1172, 1173, 1174, 1175, 1176, 1177, 1178] for warmup; 6 step-graph configurations (warmup visits [4, 4, 4, 4, 4, 5]); optimizer graphs captured at step 1, fp8 refresh graphs at step 1106
+Resetting Model
+CUDA graphs sealed: 12 step, 3 optimizer, 3 fp8 refresh; addresses unchanged across the reset
+step:25/1194 train_time:453ms step_avg:18.11ms
+step:50/1194 train_time:887ms step_avg:17.74ms
+step:75/1194 train_time:1309ms step_avg:17.45ms
+step:100/1194 train_time:1743ms step_avg:17.43ms
+step:125/1194 train_time:2164ms step_avg:17.31ms
+step:150/1194 train_time:2598ms step_avg:17.32ms
+step:175/1194 train_time:3019ms step_avg:17.25ms
+step:200/1194 train_time:3453ms step_avg:17.27ms
+step:225/1194 train_time:3875ms step_avg:17.22ms
+step:250/1194 train_time:4309ms step_avg:17.23ms
+step:275/1194 train_time:4730ms step_avg:17.20ms
+step:300/1194 train_time:5164ms step_avg:17.21ms
+step:325/1194 train_time:5587ms step_avg:17.19ms
+step:350/1194 train_time:6355ms step_avg:18.16ms
+step:375/1194 train_time:7117ms step_avg:18.98ms
+step:400/1194 train_time:7894ms step_avg:19.74ms
+step:425/1194 train_time:8648ms step_avg:20.35ms
+step:450/1194 train_time:9420ms step_avg:20.93ms
+step:475/1194 train_time:10183ms step_avg:21.44ms
+step:500/1194 train_time:10959ms step_avg:21.92ms
+step:525/1194 train_time:11716ms step_avg:22.32ms
+step:550/1194 train_time:12486ms step_avg:22.70ms
+step:575/1194 train_time:13252ms step_avg:23.05ms
+step:600/1194 train_time:14026ms step_avg:23.38ms
+step:625/1194 train_time:14783ms step_avg:23.65ms
+step:650/1194 train_time:15555ms step_avg:23.93ms
+step:675/1194 train_time:16320ms step_avg:24.18ms
+step:700/1194 train_time:17307ms step_avg:24.72ms
+step:725/1194 train_time:18433ms step_avg:25.42ms
+step:750/1194 train_time:19581ms step_avg:26.11ms
+step:775/1194 train_time:20719ms step_avg:26.73ms
+step:800/1194 train_time:21870ms step_avg:27.34ms
+step:825/1194 train_time:22998ms step_avg:27.88ms
+step:850/1194 train_time:24146ms step_avg:28.41ms
+step:875/1194 train_time:25283ms step_avg:28.89ms
+step:900/1194 train_time:26435ms step_avg:29.37ms
+step:925/1194 train_time:27561ms step_avg:29.80ms
+step:950/1194 train_time:28709ms step_avg:30.22ms
+step:975/1194 train_time:29859ms step_avg:30.62ms
+step:1000/1194 train_time:31079ms step_avg:31.08ms
+step:1025/1194 train_time:32277ms step_avg:31.49ms
+step:1050/1194 train_time:33495ms step_avg:31.90ms
+step:1075/1194 train_time:34704ms step_avg:32.28ms
+step:1100/1194 train_time:35926ms step_avg:32.66ms
+step:1125/1194 train_time:37057ms step_avg:32.94ms
+step:1150/1194 train_time:38234ms step_avg:33.25ms
+step:1175/1194 train_time:39411ms step_avg:33.54ms
+step:1193/1194 train_time:39916ms step_avg:33.46ms
+step:1194/1194 train_time:39938ms step_avg:33.45ms
+step:1194/1194 val_loss:3.2757 train_time:40365ms step_avg:33.81ms
+METRIC val step=1194 total=1194 train_time_s=40.3647 val_loss=3.275703 final=1
+METRIC step_latency scope=all steps=1-1193 n=1193 mean_ms=33.378 median_ms=33.134 p95_ms=56.505 max_ms=64.515 clock=host_nosync
+METRIC step_latency scope=stage0 steps=1-319 n=319 mean_ms=16.897 median_ms=13.004 p95_ms=23.527 max_ms=25.208 clock=host_nosync
+METRIC step_latency scope=stage1 steps=320-680 n=361 mean_ms=30.452 median_ms=28.553 p95_ms=39.290 max_ms=42.505 clock=host_nosync
+METRIC step_latency scope=stage2 steps=681-1106 n=426 mean_ms=46.371 median_ms=44.905 p95_ms=58.283 max_ms=61.645 clock=host_nosync
+METRIC step_latency scope=stage3 steps=1107-1173 n=67 mean_ms=46.321 median_ms=45.637 p95_ms=63.575 max_ms=64.515 clock=host_nosync
+METRIC step_latency scope=stage4 steps=1174-1193 n=20 mean_ms=28.945 median_ms=22.497 p95_ms=51.360 max_ms=51.537 clock=host_nosync
+METRIC clock_split step0_ms=118.733 loop_end_ms=39938.254 tail_ms=426.435 total_ms=40364.688 clock=host_nosync
+METRIC peak_mem rank=0 allocated_mib=48411 reserved_mib=62118 warmup_allocated_mib=34017 warmup_reserved_mib=45212
+METRIC peak_mem rank=1 allocated_mib=48410 reserved_mib=62118 warmup_allocated_mib=34017 warmup_reserved_mib=45212
+METRIC peak_mem rank=2 allocated_mib=48411 reserved_mib=62118 warmup_allocated_mib=34018 warmup_reserved_mib=45212
+METRIC peak_mem rank=3 allocated_mib=48410 reserved_mib=62118 warmup_allocated_mib=34017 warmup_reserved_mib=45210
+METRIC peak_mem rank=4 allocated_mib=48413 reserved_mib=62116 warmup_allocated_mib=34018 warmup_reserved_mib=45212
+METRIC peak_mem rank=5 allocated_mib=48413 reserved_mib=62116 warmup_allocated_mib=34017 warmup_reserved_mib=45212
+METRIC peak_mem rank=6 allocated_mib=48413 reserved_mib=62116 warmup_allocated_mib=34018 warmup_reserved_mib=45212
+METRIC peak_mem rank=7 allocated_mib=48412 reserved_mib=62116 warmup_allocated_mib=34017 warmup_reserved_mib=45212
+METRIC peak_mem rank=max allocated_mib=48413 reserved_mib=62118 warmup_allocated_mib=34018 warmup_reserved_mib=45212
+peak memory allocated: 48411 MiB reserved: 62118 MiB
+result measured seed=14 arm=B attempt=1 rc=0 status=ok train_time_s=40.3647 val_loss=3.275703 wall_s=316

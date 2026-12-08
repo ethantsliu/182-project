@@ -1,0 +1,9 @@
+A: mean 40.412100, population SD 0.008614, loss mean 3.275281, max loss 3.276850
+B: mean 40.355425, population SD 0.008302, loss mean 3.275696, max loss 3.277300
+C: mean 40.374250, population SD 0.019837, loss mean 3.274922, max loss 3.275618
+D: mean 40.207100, population SD 0.015623, loss mean 3.380890, max loss 3.387207
+MLP maps removed (A−D): [168.1 213.5 217.1 221.3]; mean 205.000, SE 12.403, CI [165.529, 244.471], p 0.00048
+Gram-space cuBLAS (A−C): [29.6 38.7  6.7 76.4]; mean 37.850, SE 14.506, CI [-8.316, 84.016], p 0.07974
+Triton increment (C−B): [ 7.2  8.7 58.7  0.7]; mean 18.825, SE 13.405, CI [-23.834, 61.484], p 0.25483
+Gram-space Triton (A−B): [36.8 47.4 65.4 77.1]; mean 56.675, SE 9.011, CI [27.998, 85.352], p 0.00812
+Headroom per-seed ratios: [0.21891731 0.22201405 0.30124367 0.34839584]; mean 0.272643; ratio of means 0.276463

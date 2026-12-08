@@ -1,0 +1,15 @@
+measured ok runs: 16 / seeds [14, 15, 16, 17]
+arm A: n=4 mean_train_s=40.4121 sd=0.0086
+arm B: n=4 mean_train_s=40.3554 sd=0.0083
+arm C: n=4 mean_train_s=40.3742 sd=0.0198
+arm D: n=4 mean_train_s=40.2071 sd=0.0156
+arm A val_loss mean=3.275281 (arm D is not a valid training loss)
+arm B val_loss mean=3.275695 (arm D is not a valid training loss)
+arm C val_loss mean=3.274922 (arm D is not a valid training loss)
+
+Paired differences of whole-run train time (positive means the first arm is slower):
+A-D  exposed MLP-map cost: n=4 mean=205.0 ms  se=12.4 ms  values_ms=[168.1, 213.5, 217.1, 221.3]
+A-C  Gram-space cuBLAS benefit: n=4 mean=37.9 ms  se=14.5 ms  values_ms=[29.6, 38.7, 6.7, 76.4]
+C-B  Triton kernel over cuBLAS: n=4 mean=18.8 ms  se=13.4 ms  values_ms=[7.2, 8.7, 58.7, 0.7]
+A-B  original optimization, replicated: n=4 mean=56.7 ms  se=9.0 ms  values_ms=[36.8, 47.4, 65.4, 77.1]
+MLP headroom captured (T_A-T_B)/(T_A-T_D): n=4 mean=0.273 per-seed=[0.219, 0.222, 0.301, 0.348]

@@ -1,0 +1,27 @@
+kind,seed,arm,pos,attempt,returncode,status,train_time_s,val_loss,wall_s,anvil_line
+warmup,99,A,1,1,0,ok,41.0565,3.274776,570,
+warmup,99,B,2,1,0,ok,40.3957,3.276140,563,[anvil-kernel] ANVIL_KERNEL=gram222s banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+warmup,99,C,3,1,0,ok,40.4142,3.275332,561,[anvil-kernel] ANVIL_KERNEL=gram222 banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+warmup,99,D,4,1,0,ok,40.2492,3.375539,563,[anvil-kernel] ANVIL_ABLATE=skip_matrix banks=['mlp_bank'] -- MEASUREMENT ONLY; NOT A VALID TRAINING RUN: the whitening cascade is skipped
+measured,14,B,1,1,0,ok,40.3647,3.275703,316,[anvil-kernel] ANVIL_KERNEL=gram222s banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,14,C,2,1,0,ok,40.3719,3.275378,315,[anvil-kernel] ANVIL_KERNEL=gram222 banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,14,A,3,1,0,ok,40.4015,3.276850,294,
+measured,14,D,4,1,0,ok,40.2334,3.380080,319,[anvil-kernel] ANVIL_ABLATE=skip_matrix banks=['mlp_bank'] -- MEASUREMENT ONLY; NOT A VALID TRAINING RUN: the whitening cascade is skipped
+measured,15,D,1,1,0,ok,40.1965,3.387207,217,[anvil-kernel] ANVIL_ABLATE=skip_matrix banks=['mlp_bank'] -- MEASUREMENT ONLY; NOT A VALID TRAINING RUN: the whitening cascade is skipped
+measured,15,A,2,1,0,ok,40.4100,3.273889,219,
+measured,15,C,3,1,0,ok,40.3713,3.274355,217,[anvil-kernel] ANVIL_KERNEL=gram222 banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,15,B,4,1,0,ok,40.3626,3.275275,220,[anvil-kernel] ANVIL_KERNEL=gram222s banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,16,A,1,1,0,ok,40.4114,3.273816,218,
+measured,16,B,2,1,0,ok,40.3460,3.274504,220,[anvil-kernel] ANVIL_KERNEL=gram222s banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,16,D,3,1,0,ok,40.1943,3.379783,218,[anvil-kernel] ANVIL_ABLATE=skip_matrix banks=['mlp_bank'] -- MEASUREMENT ONLY; NOT A VALID TRAINING RUN: the whitening cascade is skipped
+measured,16,C,4,1,0,ok,40.4047,3.274335,218,[anvil-kernel] ANVIL_KERNEL=gram222 banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,17,C,1,1,0,ok,40.3491,3.275618,216,[anvil-kernel] ANVIL_KERNEL=gram222 banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,17,D,2,1,0,ok,40.2042,3.376491,216,[anvil-kernel] ANVIL_ABLATE=skip_matrix banks=['mlp_bank'] -- MEASUREMENT ONLY; NOT A VALID TRAINING RUN: the whitening cascade is skipped
+measured,17,B,3,1,0,ok,40.3484,3.277300,217,[anvil-kernel] ANVIL_KERNEL=gram222s banks=['mlp_bank'] (same update rule; Gram-space evaluation)
+measured,17,A,4,1,0,ok,40.4255,3.276570,219,
+measured,18,C,1,1,86,failed,,,0,
+measured,18,C,1,2,86,failed,,,0,
+measured,18,D,2,1,86,failed,,,0,
+measured,18,D,2,2,86,failed,,,0,
+measured,18,B,3,1,86,failed,,,0,
+measured,18,B,3,2,86,failed,,,0,

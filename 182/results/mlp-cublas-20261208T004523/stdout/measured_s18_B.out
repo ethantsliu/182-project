@@ -1,0 +1,8 @@
+=== 2026-12-08T02:27:24+00:00 measured seed=18 arm=B pos=3 attempt=1 ===
+env ANVIL_KERNEL=gram222s ANVIL_ABLATE= ANVIL_BANKS=mlp_bank TRAIN_SEED=18
+SEED_CUT refusing TRAIN_SEED=18 (measured block ends at seed 17)
+result measured seed=18 arm=B attempt=1 rc=86 status=failed train_time_s=na val_loss=na wall_s=0
+=== 2026-12-08T02:27:24+00:00 measured seed=18 arm=B pos=3 attempt=2 ===
+env ANVIL_KERNEL=gram222s ANVIL_ABLATE= ANVIL_BANKS=mlp_bank TRAIN_SEED=18
+SEED_CUT refusing TRAIN_SEED=18 (measured block ends at seed 17)
+result measured seed=18 arm=B attempt=2 rc=86 status=failed train_time_s=na val_loss=na wall_s=0

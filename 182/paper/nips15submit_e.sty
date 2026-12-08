@@ -1,74 +1,31 @@
 %%%% NIPS Macros (LaTex)
 %%%% Style File
 %%%% Dec 12, 1990   Rev Aug 14, 1991; Sept, 1995; April, 1997; April, 1999
-
-% This file can be used with Latex2e whether running in main mode, or
-% 2.09 compatibility mode.
-%
-% If using main mode, you need to include the commands
-%             \documentclass{article}
-%             \usepackage{nips10submit_e,times}
-% as the first lines in your document.  Or, if you do not have Times
-% Roman font available, you can just use
-%             \documentclass{article}
-%             \usepackage{nips10submit_e}
-% instead.
-%
-% If using 2.09 compatibility mode, you need to include the command
-%             \documentstyle[nips10submit_09,times]{article} 
-% as the first line in your document.  Or, if you do not have Times
-% Roman font available, you can include the command
-%             \documentstyle[nips10submit_09]{article}
-% instead.
-
-% Change the overall width of the page.  If these parameters are
-%       changed, they will require corresponding changes in the
-%       maketitle section.
-%
-\usepackage{eso-pic} % used by \AddToShipoutPicture 
-
-\renewcommand{\topfraction}{0.95}   % let figure take up nearly whole page
-\renewcommand{\textfraction}{0.05}  % let figure take up nearly whole page
-
-% Define nipsfinal, set to true if nipsfinalcopy is defined  
+% Final-copy formatting from the repository's nips15submit_e.sty.
+\usepackage{eso-pic}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
 \newif\ifnipsfinal
 \nipsfinalfalse
 \def\nipsfinalcopy{\nipsfinaltrue}
-\font\nipstenhv  = phvb at 8pt % *** IF THIS FAILS, SEE nips10submit_e.sty ***
-
-% Specify the dimensions of each page
-
+\font\nipstenhv = phvb at 8pt
 \setlength{\paperheight}{11in}
 \setlength{\paperwidth}{8.5in}
-
-\oddsidemargin .5in    %   Note \oddsidemargin = \evensidemargin
+\oddsidemargin .5in
 \evensidemargin .5in
 \marginparwidth 0.07 true in
-%\marginparwidth 0.75 true in
-%\topmargin 0 true pt           % Nominal distance from top of page to top of
-%\topmargin 0.125in
 \topmargin -0.625in
 \addtolength{\headsep}{0.25in}
-\textheight 9.0 true in       % Height of text (including footnotes & figures)
-\textwidth 5.5 true in        % Width of text line.
+\textheight 9.0 true in
+\textwidth 5.5 true in
 \widowpenalty=10000
 \clubpenalty=10000
-
-% \thispagestyle{empty}        \pagestyle{empty}
 \flushbottom \sloppy
-
-% We're never going to need a table of contents, so just flush it to 
-% save space --- suggested by drstrip@sandia-2
 \def\addcontentsline#1#2#3{}
-
-% Title stuff, taken from deproc.
-\def\maketitle{\par 
+\def\maketitle{\par
 \begingroup
    \def\thefootnote{\fnsymbol{footnote}}
-   \def\@makefnmark{\hbox to 0pt{$^{\@thefnmark}$\hss}} % for perfect author
-                                                        % name centering
-%   The footnote-mark was overlapping the footnote-text,
-%   added the following to fix this problem               (MK)
+   \def\@makefnmark{\hbox to 0pt{$^{\@thefnmark}$\hss}}
    \long\def\@makefntext##1{\parindent 1em\noindent
                             \hbox to1.8em{\hss $\m@th ^{\@thefnmark}$}##1}
    \@maketitle \@thanks
@@ -76,72 +33,53 @@
 \setcounter{footnote}{0}
 \let\maketitle\relax \let\@maketitle\relax
 \gdef\@thanks{}\gdef\@author{}\gdef\@title{}\let\thanks\relax}
-
-% The toptitlebar has been raised to top-justify the first page
-
-% Title (includes both anonimized and non-anonimized versions)
 \def\@maketitle{\vbox{\hsize\textwidth
 \linewidth\hsize \vskip 0.1in \toptitlebar \centering
-{\LARGE\bf \@title\par}  \bottomtitlebar % \vskip 0.1in %  minus
+{\LARGE\bf \@title\par}  \bottomtitlebar
 \ifnipsfinal
    \def\And{\end{tabular}\hfil\linebreak[0]\hfil
-            \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}\ignorespaces}% 
+            \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}\ignorespaces}%
   \def\AND{\end{tabular}\hfil\linebreak[4]\hfil
-            \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}\ignorespaces}% 
-    \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}\@author\end{tabular}% 
-\else 
+            \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}\ignorespaces}%
+    \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}\@author\end{tabular}%
+\else
      \begin{tabular}[t]{c}\bf\rule{\z@}{24pt}
 Anonymous Author(s) \\
 Affiliation \\
 Address \\
 \texttt{email} \\
-\end{tabular}% 
+\end{tabular}%
 \fi
 \vskip 0.3in minus 0.1in}}
-
 \renewenvironment{abstract}{\vskip.075in\centerline{\large\bf
 Abstract}\vspace{0.5ex}\begin{quote}}{\par\end{quote}\vskip 1ex}
-
-% sections with less space
 \def\section{\@startsection {section}{1}{\z@}{-2.0ex plus
     -0.5ex minus -.2ex}{1.5ex plus 0.3ex
 minus0.2ex}{\large\bf\raggedright}}
-
-\def\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus    
+\def\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus
 -0.5ex minus -.2ex}{0.8ex plus .2ex}{\normalsize\bf\raggedright}}
 \def\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.5ex
 plus      -0.5ex minus -.2ex}{0.5ex plus
 .2ex}{\normalsize\bf\raggedright}}
-\def\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex plus   
+\def\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex plus
 0.5ex minus .2ex}{-1em}{\normalsize\bf}}
-\def\subparagraph{\@startsection{subparagraph}{5}{\z@}{1.5ex plus 
+\def\subparagraph{\@startsection{subparagraph}{5}{\z@}{1.5ex plus
   0.5ex minus .2ex}{-1em}{\normalsize\bf}}
 \def\subsubsubsection{\vskip
 5pt{\noindent\normalsize\rm\raggedright}}
-
-
-% Footnotes
-\footnotesep 6.65pt %
+\footnotesep 6.65pt
 \skip\footins 9pt plus 4pt minus 2pt
 \def\footnoterule{\kern-3pt \hrule width 12pc \kern 2.6pt }
 \setcounter{footnote}{0}
-
-% Lists and paragraphs
 \parindent 0pt
 \topsep 4pt plus 1pt minus 2pt
 \partopsep 1pt plus 0.5pt minus 0.5pt
 \itemsep 2pt plus 1pt minus 0.5pt
 \parsep 2pt plus 1pt minus 0.5pt
 \parskip .5pc
-
-
-%\leftmargin2em 
 \leftmargin3pc
 \leftmargini\leftmargin \leftmarginii 2em
-\leftmarginiii 1.5em \leftmarginiv 1.0em \leftmarginv .5em 
-
-%\labelsep \labelsep 5pt
-
+\leftmarginiii 1.5em \leftmarginiv 1.0em \leftmarginv .5em
 \def\@listi{\leftmargin\leftmargini}
 \def\@listii{\leftmargin\leftmarginii
    \labelwidth\leftmarginii\advance\labelwidth-\labelsep
@@ -150,7 +88,7 @@ plus      -0.5ex minus -.2ex}{0.5ex plus
    \itemsep \parsep}
 \def\@listiii{\leftmargin\leftmarginiii
     \labelwidth\leftmarginiii\advance\labelwidth-\labelsep
-    \topsep 1pt plus 0.5pt minus 0.5pt 
+    \topsep 1pt plus 0.5pt minus 0.5pt
     \parsep \z@ \partopsep 0.5pt plus 0pt minus 0.5pt
     \itemsep \topsep}
 \def\@listiv{\leftmargin\leftmarginiv
@@ -159,15 +97,10 @@ plus      -0.5ex minus -.2ex}{0.5ex plus
      \labelwidth\leftmarginv\advance\labelwidth-\labelsep}
 \def\@listvi{\leftmargin\leftmarginvi
      \labelwidth\leftmarginvi\advance\labelwidth-\labelsep}
-
-\abovedisplayskip 7pt plus2pt minus5pt%
+\abovedisplayskip 7pt plus2pt minus5pt
 \belowdisplayskip \abovedisplayskip
-\abovedisplayshortskip  0pt plus3pt%
-\belowdisplayshortskip  4pt plus3pt minus3pt%
-
-% Less leading in most fonts (due to the narrow columns)
-% The choices were between 1-pt and 1.5-pt leading
-%\def\@normalsize{\@setsize\normalsize{11pt}\xpt\@xpt} % got rid of @ (MK)
+\abovedisplayshortskip  0pt plus3pt
+\belowdisplayshortskip  4pt plus3pt minus3pt
 \def\normalsize{\@setsize\normalsize{11pt}\xpt\@xpt}
 \def\small{\@setsize\small{10pt}\ixpt\@ixpt}
 \def\footnotesize{\@setsize\footnotesize{10pt}\ixpt\@ixpt}
@@ -178,16 +111,9 @@ plus      -0.5ex minus -.2ex}{0.5ex plus
 \def\LARGE{\@setsize\LARGE{20pt}\xviipt\@xviipt}
 \def\huge{\@setsize\huge{23pt}\xxpt\@xxpt}
 \def\Huge{\@setsize\Huge{28pt}\xxvpt\@xxvpt}
-
 \def\toptitlebar{\hrule height4pt\vskip .25in\vskip-\parskip}
-
-\def\bottomtitlebar{\vskip .29in\vskip-\parskip\hrule height1pt\vskip
-.09in} %
-%Reduced second vskip to compensate for adding the strut in \@author
-
-% Vertical Ruler
-% This code is, largely, from the CVPR 2010 conference style file
-% ----- define vruler
+\def\bottomtitlebar{\vskip .29in\vskip-\parskip\hrule height1pt\vskip .09in}
+% Vertical review ruler (inactive for final copy).
 \makeatletter
 \newbox\nipsrulerbox
 \newcount\nipsrulercount
@@ -197,16 +123,13 @@ plus      -0.5ex minus -.2ex}{0.5ex plus
 \newbox\cv@tmpbox
 \newcount\cv@refno
 \newcount\cv@tot
-% NUMBER with left flushed zeros  \fillzeros[<WIDTH>]<NUMBER>
 \newcount\cv@tmpc@ \newcount\cv@tmpc
 \def\fillzeros[#1]#2{\cv@tmpc@=#2\relax\ifnum\cv@tmpc@<0\cv@tmpc@=-\cv@tmpc@\fi
 \cv@tmpc=1 %
 \loop\ifnum\cv@tmpc@<10 \else \divide\cv@tmpc@ by 10 \advance\cv@tmpc by 1 \fi
    \ifnum\cv@tmpc@=10\relax\cv@tmpc@=11\relax\fi \ifnum\cv@tmpc@>10 \repeat
 \ifnum#2<0\advance\cv@tmpc1\relax-\fi
-\loop\ifnum\cv@tmpc<#1\relax0\advance\cv@tmpc1\relax\fi \ifnum\cv@tmpc<#1 \repeat
-\cv@tmpc@=#2\relax\ifnum\cv@tmpc@<0\cv@tmpc@=-\cv@tmpc@\fi \relax\the\cv@tmpc@}%
-% \makevruler[<SCALE>][<INITIAL_COUNT>][<STEP>][<DIGITS>][<HEIGHT>]
+\loop\ifnum\cv@tmpc<#1\relax0\advance\cv@tmpc1\relax\fi \ifnum\cv@tmpc<#1 \repeat\the\cv@tmpc@}%
 \def\makevruler[#1][#2][#3][#4][#5]{\begingroup\offinterlineskip
 \textheight=#5\vbadness=10000\vfuzz=120ex\overfullrule=0pt%
 \global\setbox\nipsrulerbox=\vbox to \textheight{%
@@ -219,9 +142,6 @@ plus      -0.5ex minus -.2ex}{0.5ex plus
 \advance\cv@refno1\global\advance\nipsrulercount#3\relax
 \ifnum\cv@refno<\cv@tot\repeat}}\endgroup}%
 \makeatother
-% ----- end of vruler
-
-% \makevruler[<SCALE>][<INITIAL_COUNT>][<STEP>][<DIGITS>][<HEIGHT>]
 \def\nipsruler#1{\makevruler[12pt][#1][1][3][0.993\textheight]\usebox{\nipsrulerbox}}
 \AddToShipoutPicture{%
 \ifnipsfinal\else
@@ -229,7 +149,7 @@ plus      -0.5ex minus -.2ex}{0.5ex plus
 \advance\nipsruleroffset by -3.7pt
   \color[rgb]{.7,.7,.7}
   \AtTextUpperLeft{%
-    \put(\LenToUnit{-35pt},\LenToUnit{-\nipsruleroffset}){%left ruler
+    \put(\LenToUnit{-35pt},\LenToUnit{-\nipsruleroffset}){%
       \nipsruler{\nipsrulercount}}
   }
 \fi

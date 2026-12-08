@@ -1,0 +1,124 @@
+=== 2026-12-08T01:13:39+00:00 warmup seed=99 arm=D pos=4 attempt=1 ===
+env ANVIL_KERNEL= ANVIL_ABLATE=skip_matrix ANVIL_BANKS=mlp_bank TRAIN_SEED=99
+W1208 01:13:40.211000 44942 torch/distributed/run.py:852] 
+W1208 01:13:40.211000 44942 torch/distributed/run.py:852] *****************************************
+W1208 01:13:40.211000 44942 torch/distributed/run.py:852] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1208 01:13:40.211000 44942 torch/distributed/run.py:852] *****************************************
+[Gloo] Rank [Gloo] Rank 3 is connected to 17 is connected to  peer ranks. 7Expected number of connected peer ranks is :  peer ranks. 7Expected number of connected peer ranks is : 
+7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7[Gloo] Rank 
+2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7[Gloo] Rank 
+5[Gloo] Rank  is connected to 77 is connected to  peer ranks. 7Expected number of connected peer ranks is :  peer ranks. 7Expected number of connected peer ranks is : 
+7
+/home/dev_patel/optimizer_182/182-project/182/results/mlp-cublas-20261208T004523/trainer/warmup_s99_D/fdee2c34-e4ec-4929-872e-7b46d2e098a4.txt
+TRAIN_LOG_PATH=/home/dev_patel/optimizer_182/182-project/182/results/mlp-cublas-20261208T004523/trainer/warmup_s99_D/fdee2c34-e4ec-4929-872e-7b46d2e098a4.txt
+fp8 experiment: FP8_OFF=none HADAMARD_FP8=0 FP8_DUMP_DIR=off HADAMARD_SAT_STATS=0
+METRIC run_config timing=timing_run RUN_METRICS=1 VAL_CURVE=0 seed=99 world_size=8 total_steps=1194
+[anvil-kernel] ANVIL_ABLATE=skip_matrix banks=['mlp_bank'] -- MEASUREMENT ONLY, NOT A VALID TRAINING RUN: the whitening cascade is skipped
+Compiling model, warming up kernels and capturing CUDA graphs (~7 minutes on first execution)
+Sampling steps [0, 1, 318, 319, 320, 321, 679, 680, 681, 682, 963, 964, 965, 966, 1105, 1106, 1107, 1108, 1172, 1173, 1174, 1175, 1176, 1177, 1178] for warmup; 6 step-graph configurations (warmup visits [4, 4, 4, 4, 4, 5]); optimizer graphs captured at step 1, fp8 refresh graphs at step 1106
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/dev_patel/182-project/.venv-run/lib/python3.12/site-packages/torch/_inductor/lowering.py:1904: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+Resetting Model
+CUDA graphs sealed: 12 step, 3 optimizer, 3 fp8 refresh; addresses unchanged across the reset
+step:25/1194 train_time:518ms step_avg:20.70ms
+step:50/1194 train_time:950ms step_avg:18.99ms
+step:75/1194 train_time:1368ms step_avg:18.24ms
+step:100/1194 train_time:1799ms step_avg:17.99ms
+step:125/1194 train_time:2218ms step_avg:17.75ms
+step:150/1194 train_time:2649ms step_avg:17.66ms
+step:175/1194 train_time:3068ms step_avg:17.53ms
+step:200/1194 train_time:3500ms step_avg:17.50ms
+step:225/1194 train_time:3919ms step_avg:17.42ms
+step:250/1194 train_time:4351ms step_avg:17.40ms
+step:275/1194 train_time:4770ms step_avg:17.34ms
+step:300/1194 train_time:5202ms step_avg:17.34ms
+step:325/1194 train_time:5621ms step_avg:17.29ms
+step:350/1194 train_time:6387ms step_avg:18.25ms
+step:375/1194 train_time:7148ms step_avg:19.06ms
+step:400/1194 train_time:7923ms step_avg:19.81ms
+step:425/1194 train_time:8673ms step_avg:20.41ms
+step:450/1194 train_time:9444ms step_avg:20.99ms
+step:475/1194 train_time:10204ms step_avg:21.48ms
+step:500/1194 train_time:10977ms step_avg:21.95ms
+step:525/1194 train_time:11728ms step_avg:22.34ms
+step:550/1194 train_time:12495ms step_avg:22.72ms
+step:575/1194 train_time:13255ms step_avg:23.05ms
+step:600/1194 train_time:14029ms step_avg:23.38ms
+step:625/1194 train_time:14780ms step_avg:23.65ms
+step:650/1194 train_time:15549ms step_avg:23.92ms
+step:675/1194 train_time:16310ms step_avg:24.16ms
+step:700/1194 train_time:17291ms step_avg:24.70ms
+step:725/1194 train_time:18414ms step_avg:25.40ms
+step:750/1194 train_time:19557ms step_avg:26.08ms
+step:775/1194 train_time:20688ms step_avg:26.69ms
+step:800/1194 train_time:21836ms step_avg:27.29ms
+step:825/1194 train_time:22952ms step_avg:27.82ms
+step:850/1194 train_time:24096ms step_avg:28.35ms
+step:875/1194 train_time:25225ms step_avg:28.83ms
+step:900/1194 train_time:26372ms step_avg:29.30ms
+step:925/1194 train_time:27495ms step_avg:29.72ms
+step:950/1194 train_time:28638ms step_avg:30.15ms
+step:975/1194 train_time:29785ms step_avg:30.55ms
+step:1000/1194 train_time:31000ms step_avg:31.00ms
+step:1025/1194 train_time:32192ms step_avg:31.41ms
+step:1050/1194 train_time:33406ms step_avg:31.82ms
+step:1075/1194 train_time:34609ms step_avg:32.19ms
+step:1100/1194 train_time:35828ms step_avg:32.57ms
+step:1125/1194 train_time:36954ms step_avg:32.85ms
+step:1150/1194 train_time:38124ms step_avg:33.15ms
+step:1175/1194 train_time:39300ms step_avg:33.45ms
+step:1193/1194 train_time:39802ms step_avg:33.36ms
+step:1194/1194 train_time:39824ms step_avg:33.35ms
+step:1194/1194 val_loss:3.3755 train_time:40249ms step_avg:33.71ms INVALID_FOR_RECORD(anvil_ablate)
+METRIC val step=1194 total=1194 train_time_s=40.2492 val_loss=3.375539 final=1
+METRIC step_latency scope=all steps=1-1193 n=1193 mean_ms=33.226 median_ms=33.112 p95_ms=56.673 max_ms=63.588 clock=host_nosync
+METRIC step_latency scope=stage0 steps=1-319 n=319 mean_ms=16.796 median_ms=12.335 p95_ms=23.841 max_ms=25.695 clock=host_nosync
+METRIC step_latency scope=stage1 steps=320-680 n=361 mean_ms=30.323 median_ms=28.343 p95_ms=39.564 max_ms=43.747 clock=host_nosync
+METRIC step_latency scope=stage2 steps=681-1106 n=426 mean_ms=46.160 median_ms=44.734 p95_ms=58.530 max_ms=60.529 clock=host_nosync
+METRIC step_latency scope=stage3 steps=1107-1173 n=67 mean_ms=46.182 median_ms=45.365 p95_ms=63.453 max_ms=63.588 clock=host_nosync
+METRIC step_latency scope=stage4 steps=1174-1193 n=20 mean_ms=28.751 median_ms=22.358 p95_ms=51.712 max_ms=51.747 clock=host_nosync
+METRIC clock_split step0_ms=185.461 loop_end_ms=39823.581 tail_ms=425.636 total_ms=40249.217 clock=host_nosync
+METRIC peak_mem rank=0 allocated_mib=48411 reserved_mib=62120 warmup_allocated_mib=34017 warmup_reserved_mib=45214
+METRIC peak_mem rank=1 allocated_mib=48410 reserved_mib=62118 warmup_allocated_mib=34017 warmup_reserved_mib=45212
+METRIC peak_mem rank=2 allocated_mib=48411 reserved_mib=62400 warmup_allocated_mib=34018 warmup_reserved_mib=45214
+METRIC peak_mem rank=3 allocated_mib=48410 reserved_mib=62120 warmup_allocated_mib=34017 warmup_reserved_mib=45210
+METRIC peak_mem rank=4 allocated_mib=48413 reserved_mib=62116 warmup_allocated_mib=34018 warmup_reserved_mib=45212
+METRIC peak_mem rank=5 allocated_mib=48413 reserved_mib=62338 warmup_allocated_mib=34017 warmup_reserved_mib=45214
+METRIC peak_mem rank=6 allocated_mib=48413 reserved_mib=62398 warmup_allocated_mib=34018 warmup_reserved_mib=45212
+METRIC peak_mem rank=7 allocated_mib=48412 reserved_mib=62118 warmup_allocated_mib=34017 warmup_reserved_mib=45212
+METRIC peak_mem rank=max allocated_mib=48413 reserved_mib=62400 warmup_allocated_mib=34018 warmup_reserved_mib=45214
+peak memory allocated: 48411 MiB reserved: 62120 MiB
+result warmup seed=99 arm=D attempt=1 rc=0 status=ok train_time_s=40.2492 val_loss=3.375539 wall_s=563

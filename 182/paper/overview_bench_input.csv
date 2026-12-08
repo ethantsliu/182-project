@@ -1,0 +1,3 @@
+operation,base_ms,alt_ms,base_p10,base_p90,alt_p10,alt_p90
+MLP maps,0.3957,0.3036,0.3943,0.3972,0.3023,0.3052
+Full MLP update,0.5102,0.4734,0.5083,0.5119,0.4721,0.4749

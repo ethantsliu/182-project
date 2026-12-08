@@ -6,7 +6,9 @@
 #   C  Gram-space + cuBLAS (gram222), mlp_bank only
 #   D  MLP-only removal (skip_matrix), mlp_bank only
 #
-# Eight fresh seeds (14-21), balanced arm order, one excluded warm-up per arm (seed 99).
+# Seeds 14-17 only: one balanced rotation (each arm once in each position).
+# Seeds 18-21 were the same rotation again and were not run.
+# One warm-up per arm (seed 99) is excluded from the means.
 # Whole-run train_time_s on the final METRIC val line is the timing endpoint.
 # Arm D is a measurement of exposed MLP-map cost, not a valid training run.
 #
