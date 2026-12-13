@@ -1,7 +1,9 @@
 """Regenerate review figures from archived runs.csv and sweep.log excerpts.
 Sources: ethantsliu/182-project, 182/results/runs.csv,
 182/results/raw/jobs/qlabs-13354/sweep.log, and
-182/results/raw/bringup-1119/bench.log (overview_bench_input.csv).
+182/results/raw/bringup-1119/bench.log (overview_bench_input.csv, full-update row).
+# CHANGED: THE MLP-MAPS ROW NOW USES THE COMPILED BASELINE, AS IN TRAINING,
+# FROM 182/results/raw/flowmatic-compile-1124/compile_bench.log (record_compiled vs gram_eager).
 The overview also uses the supplied follow-up run summary (followup_runs.csv).
 """
 from pathlib import Path
