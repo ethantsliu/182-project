@@ -8,24 +8,30 @@
 bash 182/paper/reproduce.sh
 ```
 
-This needs no GPU. It reads the archived training results in `182/results/raw/` (the trainer's logs for every run) and rewrites:
+This needs no GPU (Python with NumPy, Matplotlib and SciPy; `latexmk` for the PDF). It rebuilds `182/results/tables.md` from the logs in `182/results/raw/`, draws the appendix figures with `make_figs.py`, then redraws the revised figures with `make_review_figs.py` and `make_followup_fig.py` from the CSVs in this folder, and builds `main.pdf`. The two revised-figure scripts also run on their own from this folder (as in Appendix B of the report). The numbers in the LaTeX tables are typed from `tables.md`, the CSVs and the `METRIC` lines of the logs.
 
-| Output | Made by | From |
+| In the report | Made by | From |
 |---|---|---|
-| `fig_maps.png` (Figure 4, Appendix C) | `make_figs.py` | the six map coefficients (no data) |
-| `fig_sweep.png` (Figure 2) | `make_figs.py`; `tables.md` section C2 | `raw/jobs/qlabs-13354/sweep.log` |
-| Table 3 | `tables.md` section B2c | `raw/jobs/qlabs-13354/root-time-*.log` |
-| `fig_paired.png` (Figure 5, Appendix G), Tables 3 and 6 | `make_figs.py` (pairs from `make_tables.py`); `tables.md` sections B2b, B2c and B4 | `raw/bringup-1119/*.log`, `raw/jobs/fastest-1-*/out/root-*.log`, `raw/jobs/kernel-ab2-*/out/root-*.log` and `raw/jobs/qlabs-13354/root-time-*.log` |
-| `fig_curve.png` (Figure 3) | `make_figs.py`; `tables.md` section B2c | `raw/jobs/qlabs-13354/root-curve-{base,gram222s}-s{5,6,7}.log` |
-| `fig_bench.png` (Figure 6), Table 2 | `make_figs.py`; `182/results/tables.md` section C | `raw/bringup-1119/bench.log` |
-| `fig_profile.png` (Figure 7) | `make_figs.py` | the profile table in `182/results/README.md` section 3.6 (source: `raw/jobs/fastest-1-*/out/session/profile/root/analysis.txt`) |
-| `fig_profile_late.png` (Figure 8) | `make_figs.py`; `tables.md` section D2 | `raw/jobs/qlabs-13354/profile-late/analysis.txt` |
-| `182/results/runs.csv`, `tables.md` | `182/results/make_tables.py` | all of `raw/` |
-| `fig_steploop.png` (from an earlier draft; not in the report) | `make_figs.py`; `tables.md` section B | `raw/bringup-1119/*.log`, `raw/jobs/fastest-1-*/out/root-*.log` |
+| Figure 1 (`fig_overview`) | `make_review_figs.py` | `overview_bench_input.csv` (`raw/bringup-1119/bench.log`; maps row from `raw/flowmatic-compile-1124/compile_bench.log`), `followup_runs.csv` |
+| Figure 2 (the two evaluation orders) | drawn in `main.tex` | no data |
+| Figure 3 (`fig_sweep`) | `make_review_figs.py` | `sweep_input.csv` (`raw/jobs/qlabs-13354/sweep.log`; `tables.md` C2) |
+| Figure 4 (`fig_paired_review`) | `make_review_figs.py` (statistics in `paired_stats.txt`) | `paired_input.csv` (`182/results/runs.csv`) |
+| Figure 5 (`fig_curve`) | `make_review_figs.py` | `curve_input.csv` (`tables.md` B2c, curve runs) |
+| Figure 6 (`fig_maps`) | `make_figs.py` | the six map coefficients (no data) |
+| Figure 7 (`fig_bench`) | `make_figs.py` | `raw/bringup-1119/bench.log` (`tables.md` C) |
+| Figure 8 (`fig_profile`) | `make_figs.py` | `raw/jobs/fastest-1-*/out/session/profile/root/analysis.txt` (`tables.md` D) |
+| Figure 9 (`fig_profile_late`) | `make_figs.py` | `raw/jobs/qlabs-13354/profile-late/analysis.txt` (`tables.md` D2) |
+| Figure 10 (`fig_followup`) | `make_followup_fig.py` (statistics in `followup_stats.txt`) | `followup_runs.csv` (`182/results/mlp-cublas-20261208T004523/`) |
+| Tables 1 and 5 (settings, map coefficients) | read from the code | `train_gpt.py`, `track_1_short/` |
+| Table 2 (MLP group benchmark) | `tables.md` C | `raw/bringup-1119/bench.log`; compiled-baseline row from `raw/flowmatic-compile-1124/compile_bench.log` |
+| Table 3 (savings against the baseline) | `tables.md` B2c (all sessions, 10 common seeds) and C | the timing logs of all three sessions |
+| Tables 4 and 10 (four-arm follow-up) | `make_followup_fig.py` | `followup_runs.csv` |
+| Table 6 (error by maps per restart) | `python 182/optim-kernel/restart_interval.py` (CPU; output in `182/optim-kernel/restart_interval.md`) | synthetic matrices |
+| Table 7 (step time by stage) | `tables.md` B4 (upper rows) and B2c (paired savings) | the timing logs |
+| Table 8 (session 3, unpaired) | `tables.md` B2c | `raw/jobs/qlabs-13354/root-time-*.log` |
+| Table 9 (with and without `torch.compile`) | `182/optim-kernel/compile_bench.py` | `raw/flowmatic-compile-1124/compile_bench.log` |
 
-Table 1 (settings) and Table 4 (map coefficients) are read from the record's code (`train_gpt.py` and `track_1_short/`). Table 5 is the output of `python 182/optim-kernel/restart_interval.py` (CPU only; saved in `182/optim-kernel/restart_interval.md`), which `reproduce.sh` does not run.
-
-The numbers in the tables of `main.tex` are typed from `tables.md` and the `METRIC` lines of the logs; `182/results/README.md` says where each one comes from.
+`fig_paired.png` and `fig_steploop.png` are from earlier drafts and are not in the report. `182/results/README.md` says where each logged number comes from.
 
 ## Rerunning the experiments
 
@@ -51,7 +57,3 @@ Final models (step 1194, seed 5) of the record and of the Gram-space update, wit
 | [`anvil2-gram222s-seed5.pt`](https://github.com/ethantsliu/182-project/releases/download/checkpoints-seed5/anvil2-gram222s-seed5.pt) | `TRAIN_SEED=5 SAVE_CHECKPOINT=1 ANVIL_KERNEL=gram222s` | 3.2737 | `49a9ca4d…0a44` |
 
 The full checksums are in the release notes.
-
-## Other sources
-
-Table 8 (compiled baseline) comes from `182/optim-kernel/compile_bench.py`; its log is `raw/flowmatic-compile-1124/compile_bench.log`.
