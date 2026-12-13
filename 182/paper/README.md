@@ -41,6 +41,17 @@ RUN_METRICS=1 TRAIN_SEED=1 ANVIL_ABLATE=skip_matrix torchrun --standalone --npro
 
 Add `VAL_CURVE=150` for validation curves, `TRAIN_LOSS_EVERY=25` for training loss and `SAVE_CHECKPOINT=1` to save the final model. With no flag set the trainer is the record.
 
-## Not in the repository yet
+## Model checkpoints
 
-Model checkpoints of the record and the Gram-space update at seed 5 were saved (898 MB each) and are not linked yet. Table 8 (compiled baseline) comes from `182/optim-kernel/compile_bench.py`; its log is `raw/flowmatic-compile-1124/compile_bench.log`.
+Final models (step 1194, seed 5) of the record and of the Gram-space update, with their training logs, are in the release [`checkpoints-seed5`](https://github.com/ethantsliu/182-project/releases/tag/checkpoints-seed5) (941 MB each; too large for git). Each file is a `torch.save` dict with `step`, `code`, `model` and `optimizer`.
+
+| File | Command | Validation loss | SHA-256 |
+|---|---|---|---|
+| [`anvil2-base-seed5.pt`](https://github.com/ethantsliu/182-project/releases/download/checkpoints-seed5/anvil2-base-seed5.pt) | `TRAIN_SEED=5 SAVE_CHECKPOINT=1` | 3.2737 | `ccd3efee…5c99` |
+| [`anvil2-gram222s-seed5.pt`](https://github.com/ethantsliu/182-project/releases/download/checkpoints-seed5/anvil2-gram222s-seed5.pt) | `TRAIN_SEED=5 SAVE_CHECKPOINT=1 ANVIL_KERNEL=gram222s` | 3.2737 | `49a9ca4d…0a44` |
+
+The full checksums are in the release notes.
+
+## Other sources
+
+Table 8 (compiled baseline) comes from `182/optim-kernel/compile_bench.py`; its log is `raw/flowmatic-compile-1124/compile_bench.log`.
